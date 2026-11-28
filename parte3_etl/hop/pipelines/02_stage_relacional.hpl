@@ -1,0 +1,630 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pipeline>
+  <info>
+    <name>02_stage_relacional</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <description>Copia as tabelas do banco universidade (PostgreSQL, Parte 1) para o schema stage</description>
+    <extended_description />
+    <pipeline_version />
+    <pipeline_type>Normal</pipeline_type>
+    <parameters />
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2026/11/28 19:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/11/28 19:00:00.000</modified_date>
+  </info>
+  <notepads />
+  <order>
+    <hop>
+      <from>universidade.usuario</from>
+      <to>stage.pg_usuario</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>universidade.professor</from>
+      <to>stage.pg_professor</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>universidade.departamento</from>
+      <to>stage.pg_departamento</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>universidade.disciplina</from>
+      <to>stage.pg_disciplina</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>universidade.semestre</from>
+      <to>stage.pg_semestre</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>universidade.turma</from>
+      <to>stage.pg_turma</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>universidade.leciona</from>
+      <to>stage.pg_leciona</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>universidade.cursa</from>
+      <to>stage.pg_cursa</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>universidade.usuario</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_universidade</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>SELECT cpf::text AS cpf, nome FROM universidade.usuario</sql>
+    <variables_active>N</variables_active>
+    <attributes />
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>80</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>stage.pg_usuario</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_dw</connection>
+    <schema>stage</schema>
+    <table>pg_usuario</table>
+    <commit>1000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>cpf</column_name>
+        <stream_name>cpf</stream_name>
+      </field>
+      <field>
+        <column_name>nome</column_name>
+        <stream_name>nome</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>416</xloc>
+      <yloc>80</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>universidade.professor</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_universidade</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>SELECT mat_professor, cpf::text AS cpf, departamento, formacao::text AS formacao,
+       tipo_jornada_trabalho::text AS tipo_jornada_trabalho
+FROM universidade.professor</sql>
+    <variables_active>N</variables_active>
+    <attributes />
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>176</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>stage.pg_professor</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_dw</connection>
+    <schema>stage</schema>
+    <table>pg_professor</table>
+    <commit>1000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>mat_professor</column_name>
+        <stream_name>mat_professor</stream_name>
+      </field>
+      <field>
+        <column_name>cpf</column_name>
+        <stream_name>cpf</stream_name>
+      </field>
+      <field>
+        <column_name>departamento</column_name>
+        <stream_name>departamento</stream_name>
+      </field>
+      <field>
+        <column_name>formacao</column_name>
+        <stream_name>formacao</stream_name>
+      </field>
+      <field>
+        <column_name>tipo_jornada_trabalho</column_name>
+        <stream_name>tipo_jornada_trabalho</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>416</xloc>
+      <yloc>176</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>universidade.departamento</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_universidade</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>SELECT cod_depto, nome FROM universidade.departamento</sql>
+    <variables_active>N</variables_active>
+    <attributes />
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>272</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>stage.pg_departamento</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_dw</connection>
+    <schema>stage</schema>
+    <table>pg_departamento</table>
+    <commit>1000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>cod_depto</column_name>
+        <stream_name>cod_depto</stream_name>
+      </field>
+      <field>
+        <column_name>nome</column_name>
+        <stream_name>nome</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>416</xloc>
+      <yloc>272</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>universidade.disciplina</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_universidade</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>SELECT cod_disc, nome, creditos, depto_responsavel FROM universidade.disciplina</sql>
+    <variables_active>N</variables_active>
+    <attributes />
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>368</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>stage.pg_disciplina</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_dw</connection>
+    <schema>stage</schema>
+    <table>pg_disciplina</table>
+    <commit>1000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>cod_disc</column_name>
+        <stream_name>cod_disc</stream_name>
+      </field>
+      <field>
+        <column_name>nome</column_name>
+        <stream_name>nome</stream_name>
+      </field>
+      <field>
+        <column_name>creditos</column_name>
+        <stream_name>creditos</stream_name>
+      </field>
+      <field>
+        <column_name>depto_responsavel</column_name>
+        <stream_name>depto_responsavel</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>416</xloc>
+      <yloc>368</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>universidade.semestre</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_universidade</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>SELECT ano, semestre FROM universidade.semestre</sql>
+    <variables_active>N</variables_active>
+    <attributes />
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>464</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>stage.pg_semestre</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_dw</connection>
+    <schema>stage</schema>
+    <table>pg_semestre</table>
+    <commit>1000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>ano</column_name>
+        <stream_name>ano</stream_name>
+      </field>
+      <field>
+        <column_name>semestre</column_name>
+        <stream_name>semestre</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>416</xloc>
+      <yloc>464</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>universidade.turma</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_universidade</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>SELECT id_turma, cod_disc, numero, ano, semestre FROM universidade.turma</sql>
+    <variables_active>N</variables_active>
+    <attributes />
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>560</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>stage.pg_turma</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_dw</connection>
+    <schema>stage</schema>
+    <table>pg_turma</table>
+    <commit>1000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>id_turma</column_name>
+        <stream_name>id_turma</stream_name>
+      </field>
+      <field>
+        <column_name>cod_disc</column_name>
+        <stream_name>cod_disc</stream_name>
+      </field>
+      <field>
+        <column_name>numero</column_name>
+        <stream_name>numero</stream_name>
+      </field>
+      <field>
+        <column_name>ano</column_name>
+        <stream_name>ano</stream_name>
+      </field>
+      <field>
+        <column_name>semestre</column_name>
+        <stream_name>semestre</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>416</xloc>
+      <yloc>560</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>universidade.leciona</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_universidade</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>SELECT id_turma, mat_professor FROM universidade.leciona</sql>
+    <variables_active>N</variables_active>
+    <attributes />
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>656</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>stage.pg_leciona</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_dw</connection>
+    <schema>stage</schema>
+    <table>pg_leciona</table>
+    <commit>1000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>id_turma</column_name>
+        <stream_name>id_turma</stream_name>
+      </field>
+      <field>
+        <column_name>mat_professor</column_name>
+        <stream_name>mat_professor</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>416</xloc>
+      <yloc>656</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>universidade.cursa</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_universidade</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>SELECT mat_estudante, id_turma, nota FROM universidade.cursa</sql>
+    <variables_active>N</variables_active>
+    <attributes />
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>752</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>stage.pg_cursa</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_dw</connection>
+    <schema>stage</schema>
+    <table>pg_cursa</table>
+    <commit>1000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>mat_estudante</column_name>
+        <stream_name>mat_estudante</stream_name>
+      </field>
+      <field>
+        <column_name>id_turma</column_name>
+        <stream_name>id_turma</stream_name>
+      </field>
+      <field>
+        <column_name>nota</column_name>
+        <stream_name>nota</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>416</xloc>
+      <yloc>752</yloc>
+    </GUI>
+  </transform>
+  <transform_error_handling />
+  <attributes />
+</pipeline>

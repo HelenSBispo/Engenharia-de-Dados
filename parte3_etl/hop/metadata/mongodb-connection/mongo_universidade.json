@@ -1,0 +1,9 @@
+{
+  "name": "mongo_universidade",
+  "hostname": "${MONGO_HOST}",
+  "port": "${MONGO_PORT}",
+  "dbName": "${MONGO_DB}",
+  "authenticationDatabaseName": "${MONGO_AUTH_DB}",
+  "authenticationUser": "${MONGO_USER}",
+  "authenticationPassword": "${MONGO_PASSWORD}"
+}

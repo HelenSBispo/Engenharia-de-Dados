@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pipeline>
+  <info>
+    <name>08_fato_turma</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <description>Turmas de graduação por professor com matriculados, média, aprovados e reprovados</description>
+    <extended_description />
+    <pipeline_version />
+    <pipeline_type>Normal</pipeline_type>
+    <parameters />
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2026/11/28 19:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/11/28 19:00:00.000</modified_date>
+  </info>
+  <notepads />
+  <order>
+    <hop>
+      <from>Integrar fato_turma</from>
+      <to>dw.fato_turma</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>Integrar fato_turma</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_dw</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>WITH turma_ufs AS (
+    SELECT 'CSV_UFS' AS fonte,
+           'UFS' AS sistema,
+           btrim(t.codigo_turma) AS turma,
+           t.linha::text AS id_turma_origem,
+           upper(btrim(t.codigo_componente)) AS cod_disc,
+           btrim(t.ano)::integer AS ano,
+           btrim(t.periodo)::integer AS periodo,
+           upper(regexp_replace(regexp_replace(btrim(d.nome), '''+', '''', 'g'), '\s+', ' ', 'g')) AS professor,
+           coalesce(nullif(btrim(t.matriculados), '')::integer, 0) AS matriculados,
+           NULL::numeric AS media_notas,
+           NULL::integer AS aprovados,
+           NULL::integer AS reprovados
+    FROM stage.ufs_turma t
+    CROSS JOIN LATERAL unnest(coalesce(string_to_array(nullif(btrim(t.docentes), ''), ','), ARRAY[NULL::text])) AS d(nome)
+    WHERE btrim(t.ano) ~ '^[0-9]+$'
+      AND btrim(t.ano)::integer BETWEEN 2020 AND 2026
+      AND upper(btrim(t.situacao_turma)) NOT IN ('EXCLUIDA', 'CANCELADA')
+),
+turma AS (
+    SELECT 'RELACIONAL' AS origem,
+           'RELACIONAL' || CASE WHEN EXISTS (
+               SELECT 1 FROM stage.mg_turma m WHERE m.id_turma = p.id_turma
+           ) THEN '+NOSQL' ELSE '' END AS fonte,
+           p.id_turma, p.cod_disc, p.numero, p.ano, p.semestre
+    FROM stage.pg_turma p
+    UNION ALL
+    SELECT 'NOSQL', 'NOSQL', m.id_turma, m.cod_disc, m.numero, m.ano, m.semestre
+    FROM stage.mg_turma m
+    WHERE NOT EXISTS (SELECT 1 FROM stage.pg_turma p WHERE p.id_turma = m.id_turma)
+),
+leciona AS (
+    SELECT 'RELACIONAL' AS fonte, id_turma, mat_professor FROM stage.pg_leciona
+    UNION ALL
+    SELECT 'NOSQL', id_turma, mat_professor FROM stage.mg_leciona
+),
+cursa AS (
+    SELECT 'RELACIONAL' AS fonte, id_turma, nota FROM stage.pg_cursa
+    UNION ALL
+    SELECT 'NOSQL', id_turma, nota FROM stage.mg_cursa
+),
+resultado AS (
+    SELECT fonte, id_turma,
+           count(*) AS matriculados,
+           count(nota) AS com_nota,
+           round(avg(nota), 2) AS media_notas,
+           count(*) FILTER (WHERE nota &gt;= 5) AS aprovados,
+           count(*) FILTER (WHERE nota &lt; 5) AS reprovados
+    FROM cursa
+    GROUP BY fonte, id_turma
+),
+turma_universidade AS (
+    SELECT t.fonte,
+           'UNIVERSIDADE' AS sistema,
+           'TURMA ' || lpad(coalesce(t.numero, 0)::text, 2, '0') AS turma,
+           t.id_turma::text AS id_turma_origem,
+           upper(btrim(t.cod_disc)) AS cod_disc,
+           t.ano,
+           t.semestre AS periodo,
+           btrim(l.mat_professor) AS professor,
+           coalesce(r.matriculados, 0)::integer AS matriculados,
+           r.media_notas,
+           CASE WHEN r.com_nota &gt; 0 THEN r.aprovados END::integer AS aprovados,
+           CASE WHEN r.com_nota &gt; 0 THEN r.reprovados END::integer AS reprovados
+    FROM turma t
+    LEFT JOIN leciona l ON l.fonte = t.origem AND l.id_turma = t.id_turma
+    LEFT JOIN resultado r ON r.fonte = t.origem AND r.id_turma = t.id_turma
+),
+base AS (
+    SELECT * FROM turma_ufs
+    UNION ALL
+    SELECT * FROM turma_universidade
+)
+SELECT coalesce(p.sk_professor, pni.sk_professor) AS sk_professor,
+       di.sk_disciplina,
+       coalesce(de.sk_departamento, dni.sk_departamento) AS sk_departamento,
+       s.sk_semestre,
+       b.fonte,
+       b.turma,
+       b.id_turma_origem,
+       b.matriculados,
+       b.media_notas,
+       b.aprovados,
+       b.reprovados
+FROM base b
+JOIN dw.dim_disciplina di
+  ON di.codigo = b.cod_disc AND (b.sistema = 'UNIVERSIDADE' OR di.fonte LIKE 'CSV_UFS%')
+JOIN dw.dim_semestre s ON s.ano = b.ano AND s.periodo = b.periodo
+LEFT JOIN dw.dim_departamento de ON de.codigo = di.departamento_responsavel
+LEFT JOIN dw.dim_professor p ON p.sistema = b.sistema AND p.chave = b.professor
+CROSS JOIN (SELECT sk_professor FROM dw.dim_professor WHERE sistema = 'ETL' AND chave = 'N/I') pni
+CROSS JOIN (SELECT sk_departamento FROM dw.dim_departamento WHERE codigo = 'N/I') dni</sql>
+    <variables_active>N</variables_active>
+    <attributes />
+    <GUI>
+      <xloc>128</xloc>
+      <yloc>112</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>dw.fato_turma</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_dw</connection>
+    <schema>dw</schema>
+    <table>fato_turma</table>
+    <commit>1000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>sk_professor</column_name>
+        <stream_name>sk_professor</stream_name>
+      </field>
+      <field>
+        <column_name>sk_disciplina</column_name>
+        <stream_name>sk_disciplina</stream_name>
+      </field>
+      <field>
+        <column_name>sk_departamento</column_name>
+        <stream_name>sk_departamento</stream_name>
+      </field>
+      <field>
+        <column_name>sk_semestre</column_name>
+        <stream_name>sk_semestre</stream_name>
+      </field>
+      <field>
+        <column_name>fonte</column_name>
+        <stream_name>fonte</stream_name>
+      </field>
+      <field>
+        <column_name>turma</column_name>
+        <stream_name>turma</stream_name>
+      </field>
+      <field>
+        <column_name>id_turma_origem</column_name>
+        <stream_name>id_turma_origem</stream_name>
+      </field>
+      <field>
+        <column_name>matriculados</column_name>
+        <stream_name>matriculados</stream_name>
+      </field>
+      <field>
+        <column_name>media_notas</column_name>
+        <stream_name>media_notas</stream_name>
+      </field>
+      <field>
+        <column_name>aprovados</column_name>
+        <stream_name>aprovados</stream_name>
+      </field>
+      <field>
+        <column_name>reprovados</column_name>
+        <stream_name>reprovados</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>448</xloc>
+      <yloc>112</yloc>
+    </GUI>
+  </transform>
+  <transform_error_handling />
+  <attributes />
+</pipeline>

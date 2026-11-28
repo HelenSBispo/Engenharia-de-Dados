@@ -1,0 +1,27 @@
+{
+  "rdbms": {
+    "POSTGRESQL": {
+      "databaseName": "${PG_DB_UNIVERSIDADE}",
+      "pluginId": "POSTGRESQL",
+      "accessType": 0,
+      "hostname": "${PG_HOST}",
+      "password": "${PG_ETL_PASSWORD}",
+      "pluginName": "PostgreSQL",
+      "port": "${PG_PORT}",
+      "attributes": {
+        "SUPPORTS_TIMESTAMP_DATA_TYPE": "N",
+        "QUOTE_ALL_FIELDS": "N",
+        "SUPPORTS_BOOLEAN_DATA_TYPE": "Y",
+        "FORCE_IDENTIFIERS_TO_LOWERCASE": "N",
+        "PRESERVE_RESERVED_WORD_CASE": "Y",
+        "SQL_CONNECT": "",
+        "FORCE_IDENTIFIERS_TO_UPPERCASE": "N",
+        "PREFERRED_SCHEMA_NAME": "",
+        "EXTRA_OPTION_POSTGRESQL.sslmode": "${PG_SSLMODE}"
+      },
+      "manualUrl": "",
+      "username": "${PG_ETL_USER}"
+    }
+  },
+  "name": "pg_universidade"
+}

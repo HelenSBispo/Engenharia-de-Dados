@@ -1,0 +1,69 @@
+{
+  "variables": [
+    {
+      "name": "PG_HOST",
+      "value": "seu-banco.xxxxxxxx.us-east-1.rds.amazonaws.com",
+      "description": "Endpoint do RDS PostgreSQL"
+    },
+    {
+      "name": "PG_PORT",
+      "value": "5432",
+      "description": "Porta do PostgreSQL"
+    },
+    {
+      "name": "PG_SSLMODE",
+      "value": "require",
+      "description": "Modo SSL do driver JDBC (o RDS exige SSL a partir do PostgreSQL 15)"
+    },
+    {
+      "name": "PG_DB_UNIVERSIDADE",
+      "value": "universidade",
+      "description": "Banco relacional da Parte 1"
+    },
+    {
+      "name": "PG_DB_DW",
+      "value": "dw_universidade",
+      "description": "Banco do esquema estrela"
+    },
+    {
+      "name": "PG_ETL_USER",
+      "value": "etl_hop",
+      "description": "Usuário criado para as rotinas de integração"
+    },
+    {
+      "name": "PG_ETL_PASSWORD",
+      "value": "troque_esta_senha",
+      "description": "Senha do usuário etl_hop"
+    },
+    {
+      "name": "MONGO_HOST",
+      "value": "ec2-xx-xx-xx-xx.compute-1.amazonaws.com",
+      "description": "Endereço do MongoDB na AWS"
+    },
+    {
+      "name": "MONGO_PORT",
+      "value": "27017",
+      "description": "Porta do MongoDB"
+    },
+    {
+      "name": "MONGO_DB",
+      "value": "universidade",
+      "description": "Banco MongoDB da Parte 2"
+    },
+    {
+      "name": "MONGO_AUTH_DB",
+      "value": "admin",
+      "description": "Banco de autenticação"
+    },
+    {
+      "name": "MONGO_USER",
+      "value": "admin",
+      "description": "Usuário do MongoDB"
+    },
+    {
+      "name": "MONGO_PASSWORD",
+      "value": "troque_esta_senha",
+      "description": "Senha do MongoDB"
+    }
+  ]
+}
