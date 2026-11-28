@@ -1,0 +1,899 @@
+{
+  "usuario": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "nome"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "maxLength": 13,
+            "pattern": "^[0-9]{1,13}$"
+          },
+          "nome": {
+            "bsonType": "string",
+            "maxLength": 100
+          },
+          "data_nascimento": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "email": {
+            "bsonType": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "bsonType": "string"
+            }
+          },
+          "telefone": {
+            "bsonType": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "bsonType": "string"
+            }
+          },
+          "login": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 45
+          },
+          "senha": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 32
+          }
+        }
+      }
+    },
+    "indices": [
+      {
+        "campos": [
+          "login"
+        ],
+        "nome": "uq_usuario_login",
+        "unico": true,
+        "parcial": {
+          "login": {
+            "$type": "string"
+          }
+        }
+      }
+    ]
+  },
+  "professor": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "maxLength": 7
+          },
+          "cpf": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 13,
+            "pattern": "^[0-9]{1,13}$"
+          },
+          "departamento": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 5
+          },
+          "formacao": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Graduação",
+              "Especialização",
+              "Mestrado",
+              "Doutorado",
+              null
+            ]
+          },
+          "data_admissao": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "tipo_jornada_trabalho": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "20h",
+              "40h",
+              "DE",
+              null
+            ]
+          },
+          "salario": {
+            "bsonType": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "indices": [
+      {
+        "campos": [
+          "cpf"
+        ],
+        "nome": "uq_professor_cpf",
+        "unico": true,
+        "parcial": {
+          "cpf": {
+            "$type": "string"
+          }
+        }
+      },
+      {
+        "campos": [
+          "departamento"
+        ],
+        "nome": "ix_professor_departamento",
+        "unico": false,
+        "parcial": null
+      }
+    ]
+  },
+  "departamento": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "nome"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "maxLength": 5
+          },
+          "nome": {
+            "bsonType": "string",
+            "maxLength": 50
+          },
+          "chefe": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 7
+          },
+          "orcamento": {
+            "bsonType": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "exclusiveMinimum": true
+          },
+          "comissal": {
+            "bsonType": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "indices": [
+      {
+        "campos": [
+          "chefe"
+        ],
+        "nome": "ix_departamento_chefe",
+        "unico": false,
+        "parcial": null
+      }
+    ]
+  },
+  "curso": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "nome",
+          "turno"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          },
+          "nome": {
+            "bsonType": "string",
+            "maxLength": 100
+          },
+          "grau": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Bacharelado",
+              "Licenciatura Plena",
+              null
+            ]
+          },
+          "turno": {
+            "bsonType": "string",
+            "enum": [
+              "Matutino",
+              "Vespertino",
+              "Noturno",
+              "Turno Indefinido"
+            ]
+          },
+          "campus": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100
+          },
+          "nivel": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Graduação",
+              "Mestrado",
+              "Doutorado",
+              "Lato",
+              null
+            ]
+          }
+        }
+      }
+    },
+    "indices": [
+      {
+        "campos": [
+          "nome",
+          "turno",
+          "campus",
+          "nivel"
+        ],
+        "nome": "uq_curso",
+        "unico": true,
+        "parcial": null
+      }
+    ]
+  },
+  "estudante": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "maxLength": 7
+          },
+          "cpf": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 13,
+            "pattern": "^[0-9]{1,13}$"
+          },
+          "mc": {
+            "bsonType": [
+              "int",
+              "long",
+              "null"
+            ],
+            "minimum": -99,
+            "maximum": 99
+          },
+          "ano_ingresso": {
+            "bsonType": [
+              "int",
+              "long",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "indices": [
+      {
+        "campos": [
+          "cpf"
+        ],
+        "nome": "uq_estudante_cpf",
+        "unico": true,
+        "parcial": {
+          "cpf": {
+            "$type": "string"
+          }
+        }
+      }
+    ]
+  },
+  "vinculo": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          },
+          "mat_estudante": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 7
+          },
+          "curso": {
+            "bsonType": [
+              "int",
+              "long",
+              "null"
+            ]
+          },
+          "data_entrada": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "status": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Ativo",
+              "Cancelada",
+              "Formando",
+              "Graduado",
+              null
+            ]
+          },
+          "data_saida": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "indices": [
+      {
+        "campos": [
+          "mat_estudante"
+        ],
+        "nome": "ix_vinculo_estudante",
+        "unico": false,
+        "parcial": null
+      },
+      {
+        "campos": [
+          "curso"
+        ],
+        "nome": "ix_vinculo_curso",
+        "unico": false,
+        "parcial": null
+      }
+    ]
+  },
+  "projeto": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          },
+          "descricao": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "indices": []
+  },
+  "plano": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "mat_estudante",
+          "ano"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "id_projeto": {
+            "bsonType": [
+              "int",
+              "long",
+              "null"
+            ]
+          },
+          "mat_professor": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 7
+          },
+          "mat_estudante": {
+            "bsonType": "string",
+            "maxLength": 7
+          },
+          "ano": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          }
+        }
+      }
+    },
+    "indices": [
+      {
+        "campos": [
+          "mat_estudante",
+          "ano"
+        ],
+        "nome": "pk_plano",
+        "unico": true,
+        "parcial": null
+      }
+    ]
+  },
+  "disciplina": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "nome"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "maxLength": 8
+          },
+          "nome": {
+            "bsonType": "string",
+            "maxLength": 40
+          },
+          "pre_req": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 8
+          },
+          "creditos": {
+            "bsonType": [
+              "int",
+              "long",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 11
+          },
+          "depto_responsavel": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 5
+          }
+        }
+      }
+    },
+    "indices": [
+      {
+        "campos": [
+          "depto_responsavel"
+        ],
+        "nome": "ix_disciplina_departamento",
+        "unico": false,
+        "parcial": null
+      }
+    ]
+  },
+  "semestre": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "ano",
+          "semestre"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "ano": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          },
+          "semestre": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          },
+          "data_inicio": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "data_fom": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "indices": [
+      {
+        "campos": [
+          "ano",
+          "semestre"
+        ],
+        "nome": "pk_semestre",
+        "unico": true,
+        "parcial": null
+      }
+    ]
+  },
+  "sala": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          },
+          "descricao": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "indices": []
+  },
+  "horario": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "dia",
+          "slot"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          },
+          "dia": {
+            "bsonType": "string",
+            "maxLength": 15
+          },
+          "slot": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          }
+        }
+      }
+    },
+    "indices": []
+  },
+  "turma": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "cod_disc"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          },
+          "cod_disc": {
+            "bsonType": "string",
+            "maxLength": 8
+          },
+          "numero": {
+            "bsonType": [
+              "int",
+              "long",
+              "null"
+            ]
+          },
+          "ano": {
+            "bsonType": [
+              "int",
+              "long",
+              "null"
+            ]
+          },
+          "semestre": {
+            "bsonType": [
+              "int",
+              "long",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "indices": [
+      {
+        "campos": [
+          "cod_disc",
+          "numero",
+          "semestre",
+          "ano"
+        ],
+        "nome": "uq_turma",
+        "unico": true,
+        "parcial": null
+      },
+      {
+        "campos": [
+          "ano",
+          "semestre"
+        ],
+        "nome": "ix_turma_semestre",
+        "unico": false,
+        "parcial": null
+      }
+    ]
+  },
+  "leciona": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "id_turma",
+          "mat_professor"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "id_turma": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          },
+          "mat_professor": {
+            "bsonType": "string",
+            "maxLength": 7
+          }
+        }
+      }
+    },
+    "indices": [
+      {
+        "campos": [
+          "id_turma",
+          "mat_professor"
+        ],
+        "nome": "pk_leciona",
+        "unico": true,
+        "parcial": null
+      },
+      {
+        "campos": [
+          "mat_professor"
+        ],
+        "nome": "ix_leciona_professor",
+        "unico": false,
+        "parcial": null
+      }
+    ]
+  },
+  "alocacao": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "id_turma",
+          "id_horario"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "id_turma": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          },
+          "id_horario": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          },
+          "id_sala": {
+            "bsonType": [
+              "int",
+              "long",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "indices": [
+      {
+        "campos": [
+          "id_turma",
+          "id_horario"
+        ],
+        "nome": "pk_alocacao",
+        "unico": true,
+        "parcial": null
+      },
+      {
+        "campos": [
+          "id_horario",
+          "id_sala"
+        ],
+        "nome": "uq_alocacao",
+        "unico": true,
+        "parcial": null
+      }
+    ]
+  },
+  "cursa": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "mat_estudante",
+          "id_turma"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "mat_estudante": {
+            "bsonType": "string",
+            "maxLength": 7
+          },
+          "id_turma": {
+            "bsonType": [
+              "int",
+              "long"
+            ]
+          },
+          "nota": {
+            "bsonType": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "indices": [
+      {
+        "campos": [
+          "mat_estudante",
+          "id_turma"
+        ],
+        "nome": "pk_cursa",
+        "unico": true,
+        "parcial": null
+      },
+      {
+        "campos": [
+          "id_turma"
+        ],
+        "nome": "ix_cursa_turma",
+        "unico": false,
+        "parcial": null
+      }
+    ]
+  }
+}
