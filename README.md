@@ -73,7 +73,7 @@ sudo docker run -d --name mongo --restart unless-stopped -p 27017:27017 \
 
 ## Parte 1 - CRUD no PostgreSQL
 
-Cria o esquema `universidade` com o script da disciplina e ajusta as sequências (o script insere os ids explicitamente, então `seq_turma` e os `SERIAL` precisam começar depois do maior id). **O script começa com `DROP SCHEMA universidade CASCADE`.**
+Cria o esquema `universidade` com o script da disciplina e ajusta as sequências (o script insere os ids explicitamente, então `seq_turma` e os `SERIAL` precisam começar depois do maior id). **O script começa com `DROP SCHEMA IF EXISTS universidade CASCADE`, então apaga o esquema existente.**
 
 ```bash
 python -m parte1_postgres criar-banco
@@ -158,7 +158,7 @@ Isso cria o banco `dw_universidade` com os schemas `stage` e `dw` e o usuário `
 2. Abra o Hop GUI (`hop-gui.sh` ou `hop-gui.bat`).
 3. Em **Projects**, adicione um projeto chamado `trabalho-ed` com a pasta `parte3_etl/hop` deste repositório como *Home folder*.
 4. Em **Environments**, adicione um ambiente chamado `avaliacao` para o projeto `trabalho-ed`, com o arquivo `config/ambiente.json` como *Configuration file*, e selecione esse ambiente.
-5. Em **Metadata**, abra as conexões `pg_universidade`, `pg_dw` e `mongo_universidade` e use **Test** para conferir. Se o MongoDB usar outro usuário ou banco de autenticação, ajuste os campos da conexão `mongo_universidade`.
+5. Em **Metadata**, abra as conexões `pg_universidade`, `pg_dw` e `mongo_universidade` e use **Test** para conferir. Se o MongoDB usar outro usuário ou banco de autenticação, ajuste os campos da conexão `mongo_universidade`. A conexão usa o mecanismo `SCRAM-SHA-256` (o padrão do Hop é `PLAIN`, que o MongoDB recusa com `Exception authenticating MongoCredential{mechanism=PLAIN...}`).
 6. Abra `workflows/carga_estrela.hwf` e execute com a configuração `local`.
 
 Pela linha de comando (a partir da pasta do Hop), o mesmo procedimento fica:
