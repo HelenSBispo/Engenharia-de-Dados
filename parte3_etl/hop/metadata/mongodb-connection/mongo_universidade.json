@@ -4,6 +4,7 @@
   "port": "${MONGO_PORT}",
   "dbName": "${MONGO_DB}",
   "authenticationDatabaseName": "${MONGO_AUTH_DB}",
+  "authenticationMechanism": "SCRAM_SHA_256",
   "authenticationUser": "${MONGO_USER}",
   "authenticationPassword": "${MONGO_PASSWORD}"
 }
