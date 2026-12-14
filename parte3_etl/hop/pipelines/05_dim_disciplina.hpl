@@ -44,7 +44,7 @@
            upper(btrim(departamento)) AS departamento,
            nullif(btrim(cr_total), '')::numeric::integer AS cr_total
     FROM stage.ufs_componente
-    WHERE btrim(nivel) = 'G'
+    WHERE btrim(nivel) IN ('G', 'R')
 ),
 universidade AS (
     SELECT upper(btrim(p.cod_disc)) AS codigo, btrim(p.nome) AS nome,
